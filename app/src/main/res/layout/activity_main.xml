@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -23,174 +21,193 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="20dp">
 
-            <!-- כותרת האפליקציה -->
+            <!-- כותרת -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingVertical="12dp">
+                android:paddingVertical="10dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="מדריך הצמחים\nשל ישראל"
+                    android:text="מדריך הצמחים של ישראל"
                     android:textColor="#24452C"
-                    android:textSize="25sp"
+                    android:textSize="24sp"
                     android:textStyle="bold"
-                    android:gravity="center"
-                    android:lineSpacingExtra="2dp" />
+                    android:gravity="center"/>
 
                 <TextView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:gravity="center"
                     android:text="🌿"
-                    android:textSize="30sp" />
+                    android:textSize="30sp"/>
 
             </LinearLayout>
 
-            <!-- תמונת פתיחה -->
+            <!-- תמונת פתיחה זמנית -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="190dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/home_hero_bg"
                 android:clipToOutline="true">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="גלו את עולם הצמחים הישראלי"
-                    android:textColor="#FFFFFF"
-                    android:textSize="23sp"
-                    android:textStyle="bold"
-                    android:padding="20dp"
-                    android:shadowColor="#88000000"
-                    android:shadowRadius="8"
-                    android:shadowDx="1"
-                    android:shadowDy="2" />
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="מגלים את הטבע הישראלי"
+                        android:textColor="#FFFFFF"
+                        android:textSize="25sp"
+                        android:textStyle="bold"
+                        android:gravity="center"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="מדריך אישי לצמחי הבר של ישראל"
+                        android:textColor="#F5F3E9"
+                        android:textSize="15sp"
+                        android:gravity="center"/>
+
+                </LinearLayout>
 
             </FrameLayout>
 
-            <!-- כפתור זיהוי מרכזי -->
-            <Button
+            <!-- כפתור זיהוי -->
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/identifyButton"
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
                 android:layout_marginTop="22dp"
                 android:background="@drawable/home_primary_button"
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                 android:text="📷     זיהוי צמח"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold"
-                android:elevation="4dp" />
+                android:textAllCaps="false"
+                android:elevation="4dp"
+                android:stateListAnimator="@null"/>
 
-            <!-- כותרת אזור הכרטיסיות -->
+            <!-- כותרת כרטיסיות -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginBottom="14dp"
-                android:text="גלו עוד"
+                android:text="לגלות ולחקור"
                 android:textColor="#24452C"
                 android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
 
-            <!-- שורת כרטיסיות ראשונה -->
+            <!-- שורה ראשונה -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/catalogButton"
                     android:layout_width="0dp"
                     android:layout_height="125dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="7dp"
                     android:background="@drawable/home_card_bg"
-                    android:backgroundTint="@null"
-                    android:text="🌸\nקטלוג הצמחים\nגלו צמחים נוספים"
+                    app:backgroundTint="@null"
+                    android:text="🌸&#10;קטלוג הצמחים&#10;גלו מינים חדשים"
                     android:textColor="#24452C"
                     android:textSize="16sp"
                     android:textStyle="bold"
+                    android:textAllCaps="false"
                     android:gravity="center"
-                    android:elevation="2dp" />
+                    android:stateListAnimator="@null"/>
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/observationsButton"
                     android:layout_width="0dp"
                     android:layout_height="125dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="7dp"
                     android:background="@drawable/home_card_bg"
-                    android:backgroundTint="@null"
-                    android:text="📍\nהתצפיות שלי\nהמקומות שגיליתי"
+                    app:backgroundTint="@null"
+                    android:text="📍&#10;התצפיות שלי&#10;המקומות שגיליתי"
                     android:textColor="#24452C"
                     android:textSize="16sp"
                     android:textStyle="bold"
+                    android:textAllCaps="false"
                     android:gravity="center"
-                    android:elevation="2dp" />
+                    android:stateListAnimator="@null"/>
 
             </LinearLayout>
 
-            <!-- שורת כרטיסיות שנייה -->
+            <!-- שורה שנייה -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:weightSum="2"
-                android:layout_marginTop="12dp">
+                android:layout_marginTop="14dp">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/collectionButton"
                     android:layout_width="0dp"
                     android:layout_height="125dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="7dp"
                     android:background="@drawable/home_card_bg"
-                    android:backgroundTint="@null"
-                    android:text="⭐\nהאוסף שלי\nהצמחים ששמרתי"
+                    app:backgroundTint="@null"
+                    android:text="⭐&#10;האוסף שלי&#10;הצמחים ששמרתי"
                     android:textColor="#24452C"
                     android:textSize="16sp"
                     android:textStyle="bold"
+                    android:textAllCaps="false"
                     android:gravity="center"
-                    android:elevation="2dp" />
+                    android:stateListAnimator="@null"/>
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/settingsButton"
                     android:layout_width="0dp"
                     android:layout_height="125dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="7dp"
                     android:background="@drawable/home_card_bg"
-                    android:backgroundTint="@null"
-                    android:text="⚙️\nהגדרות\nהתאימו את האפליקציה"
+                    app:backgroundTint="@null"
+                    android:text="⚙️&#10;הגדרות&#10;התאמה אישית"
                     android:textColor="#24452C"
                     android:textSize="16sp"
                     android:textStyle="bold"
+                    android:textAllCaps="false"
                     android:gravity="center"
-                    android:elevation="2dp" />
+                    android:stateListAnimator="@null"/>
 
             </LinearLayout>
 
+            <!-- משפט סיום -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
-                android:layout_marginBottom="18dp"
+                android:layout_marginBottom="22dp"
                 android:gravity="center"
                 android:text="טבע ישראלי, קרוב אליך 🌿"
                 android:textColor="#557B50"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="17sp"
+                android:textStyle="bold"/>
 
         </LinearLayout>
 
@@ -199,59 +216,61 @@
     <!-- ניווט תחתון -->
     <LinearLayout
         android:id="@+id/bottomNavigation"
-        android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_width="0dp"
+        android:layout_height="70dp"
         android:orientation="horizontal"
         android:gravity="center"
         android:background="#FFFFFF"
         android:elevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌂\nבית"
+            android:text="⌂&#10;בית"
             android:textColor="#24452C"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textSize="15sp"
+            android:textStyle="bold"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌕\nקטלוג"
-            android:textColor="#555555"
-            android:textSize="16sp" />
+            android:text="⌕&#10;קטלוג"
+            android:textColor="#777777"
+            android:textSize="15sp"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="📷\nזיהוי"
-            android:textColor="#555555"
-            android:textSize="16sp" />
+            android:text="📷&#10;זיהוי"
+            android:textColor="#777777"
+            android:textSize="15sp"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="★\nהאוסף"
-            android:textColor="#555555"
-            android:textSize="16sp" />
+            android:text="★&#10;האוסף"
+            android:textColor="#777777"
+            android:textSize="15sp"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="⌖\nתצפיות"
-            android:textColor="#555555"
-            android:textSize="16sp" />
+            android:text="⌖&#10;תצפיות"
+            android:textColor="#777777"
+            android:textSize="15sp"/>
 
     </LinearLayout>
 
