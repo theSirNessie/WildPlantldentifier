@@ -1,58 +1,247 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".PlantCatalogActivity">
+<androidx.constraintlayout.widget.ConstraintLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#F5F3E9"
+android:layoutDirection="rtl"
+tools:context=".PlantCatalogActivity">
 
+<!-- כותרת עליונה -->
+<TextView
+    android:id="@+id/catalogTitle"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="24dp"
+    android:text="קטלוג צמחי ישראל"
+    android:textColor="#24452C"
+    android:textSize="28sp"
+    android:textStyle="bold"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
 
-    <TextView
-        android:id="@+id/catalogTitle"
+<TextView
+    android:id="@+id/catalogDescription"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="6dp"
+    android:text="מגלים ולומדים להכיר את צמחי הבר של ישראל"
+    android:textColor="#687568"
+    android:textSize="15sp"
+    app:layout_constraintTop_toBottomOf="@id/catalogTitle"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
+<!-- חיפוש -->
+<EditText
+    android:id="@+id/catalogSearch"
+    android:layout_width="0dp"
+    android:layout_height="52dp"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="22dp"
+    android:background="#FFFFFF"
+    android:hint="  חיפוש לפי שם הצמח..."
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:singleLine="true"
+    android:textColor="#24452C"
+    android:textColorHint="#899489"
+    android:textSize="15sp"
+    android:inputType="text"
+    app:layout_constraintTop_toBottomOf="@id/catalogDescription"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
+<!-- קטגוריות מהירות -->
+<HorizontalScrollView
+    android:id="@+id/categoryScroll"
+    android:layout_width="0dp"
+    android:layout_height="48dp"
+    android:layout_marginTop="14dp"
+    android:scrollbars="none"
+    app:layout_constraintTop_toBottomOf="@id/catalogSearch"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent">
+
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="מאגר צמחי הבר"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:background="#24452C"
+            android:text="הכול"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:background="#E5E9DE"
+            android:text="פרחים"
+            android:textColor="#24452C"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:background="#E5E9DE"
+            android:text="עצים"
+            android:textColor="#24452C"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:background="#E5E9DE"
+            android:text="שיחים"
+            android:textColor="#24452C"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:background="#E5E9DE"
+            android:text="תבלינים"
+            android:textColor="#24452C"/>
+
+    </LinearLayout>
+</HorizontalScrollView>
+
+<!-- סינון מתקדם -->
+<Button
+    android:id="@+id/advancedFilterButton"
+    android:layout_width="wrap_content"
+    android:layout_height="44dp"
+    android:layout_marginStart="20dp"
+    android:layout_marginTop="10dp"
+    android:text="סינון מתקדם  ☷"
+    android:textColor="#24452C"
+    android:textSize="14sp"
+    android:backgroundTint="#E5E9DE"
+    app:layout_constraintTop_toBottomOf="@id/categoryScroll"
+    app:layout_constraintStart_toStartOf="parent"/>
+
+<!-- רשימת הצמחים -->
+<ListView
+    android:id="@+id/plantListView"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="12dp"
+    android:divider="#DCE2D7"
+    android:dividerHeight="10dp"
+    android:background="@android:color/transparent"
+    android:clipToPadding="false"
+    android:paddingBottom="12dp"
+    app:layout_constraintTop_toBottomOf="@id/advancedFilterButton"
+    app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
+<!-- ניווט תחתון -->
+<LinearLayout
+    android:id="@+id/bottomNavigation"
+    android:layout_width="0dp"
+    android:layout_height="66dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="#FFFFFF"
+    android:elevation="8dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
-            android:id="@+id/catalogDescription"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="כאן תוכלו ללמוד על צמחי בר נפוצים בישראל."
-            android:textSize="18sp"
-            app:layout_constraintTop_toBottomOf="@id/catalogTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-
-    <ListView
-        android:id="@+id/plantListView"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/catalogDescription"
-        app:layout_constraintVertical_bias="0.0" />
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="⌂\nבית"
+        android:textColor="#687568"
+        android:textSize="12sp"/>
 
-    <Button
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="חזרה למסך הראשי"
-        app:layout_constraintEnd_toStartOf="@+id/catalogTitle"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="◎\nזיהוי"
+        android:textColor="#687568"
+        android:textSize="12sp"/>
 
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="▦\nקטלוג"
+        android:textColor="#24452C"
+        android:textStyle="bold"
+        android:textSize="12sp"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="♧\nתצפיות"
+        android:textColor="#687568"
+        android:textSize="12sp"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="♡\nהאוסף שלי"
+        android:textColor="#687568"
+        android:textSize="12sp"/>
+
+</LinearLayout>
+
+<!-- כפתור חזרה -->
+<Button
+    android:id="@+id/backButton"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="חזרה"
+    android:textColor="#24452C"
+    android:backgroundTint="#E5E9DE"
+    android:layout_marginTop="8dp"
+    android:visibility="gone"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
